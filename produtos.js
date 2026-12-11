@@ -14,4 +14,20 @@ const CONFIG = {
   "instagramTexto": "@seuperfil"
 };
 
-const produtos = [];
+const produtos = [
+  {
+    "id": 1,
+    "nome": "Controle Wireless para PS5",
+    "categoria": "Controles",
+    "preco": null,
+    "descricao": "Descrição demonstrativa. Substitua pelo texto real do produto.",
+    "imagem": "assets/produtos/controle.svg",
+    "imagens": [],
+    "estoqueReservado": 0,
+    "especificacoes": [
+      "Conexão sem fio",
+      "Compatível com PS5",
+      "(especificações demonstrativas)"
+    ]
+  }
+];
