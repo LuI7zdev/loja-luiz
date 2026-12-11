@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Catálogo</title>
+  <meta name="description" content="Catálogo de eletrônicos, games e acessórios. Monte seu pedido e finalize pelo WhatsApp.">
+  <link rel="icon" href="assets/luiz.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="container">
+      <div class="vendedor" id="inicio">
+        <img id="vFoto" alt="" width="96" height="96">
+        <div class="v-texto"><strong id="vNome"></strong><p id="vFrase"></p></div>
+        <a id="vZap" class="btn" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+    </section>
+
+    <section id="catalogo" class="container secao">
+      <h2>Catálogo</h2>
+      <div id="cats" class="cats" role="group" aria-label="Categorias"></div>
+      <div class="barra">
+        <span id="contagem"></span>
+        <label>Ordenar
+          <select id="ordem">
+            <option value="padrao">Padrão</option>
+            <option value="az">Nome (A–Z)</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+          </select>
+        </label>
+      </div>
+      <div id="grade" class="grade"></div>
+    </section>
+  </main>
+
+  <footer id="contato" class="rodape">
+    <div class="container rodape-int">
+      <strong id="rodapeNome"></strong>
+      <a id="rodapeZap" target="_blank" rel="noopener"></a>
+      <a id="rodapeInsta" target="_blank" rel="noopener"></a>
+      <small id="direitos"></small>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do carrinho -->
+  <button id="btnCarrinho" class="fab" type="button" aria-label="Abrir carrinho">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/></svg>
+    <span id="contCarrinho" class="badge" hidden>0</span>
+  </button>
+
+  <!-- Aviso "adicionado ao carrinho" -->
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.8 2.8L16 9.5"/></svg>
+    <span id="toastTxt"></span>
+    <button id="toastVer" type="button">Ver carrinho</button>
+  </div>
+
+  <!-- Detalhes do produto -->
+  <dialog id="modal" aria-labelledby="mNome">
+    <button class="fechar" id="fechar" aria-label="Fechar">×</button>
+    <div class="m-corpo">
+      <div class="m-galeria">
+        <div class="m-foto">
+          <img id="mFoto" alt="">
+          <button class="seta esq" id="mPrev" type="button" aria-label="Foto anterior">‹</button>
+          <button class="seta dir" id="mNext" type="button" aria-label="Próxima foto">›</button>
+          <span id="mContador" class="contador"></span>
+        </div>
+        <div id="mMiniaturas" class="miniaturas"></div>
+      </div>
+      <div class="m-info">
+        <p id="mCategoria" class="crumb"></p>
+        <h3 id="mNome"></h3>
+        <p id="mPreco" class="preco"></p>
+        <p id="mDisp" class="disp"></p>
+        <p id="mDesc"></p>
+        <h4>Especificações</h4>
+        <ul id="mEsp"></ul>
+        <div class="m-acoes">
+          <button id="mAdd" class="btn" type="button">Adicionar ao carrinho</button>
+          <a id="mZap" class="btn contorno" target="_blank" rel="noopener">Perguntar sobre este produto</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Carrinho -->
+  <dialog id="carrinho" class="folha" aria-labelledby="cTitulo">
+    <button class="fechar" id="cFechar" aria-label="Fechar carrinho">×</button>
+    <div class="c-corpo">
+      <h3 id="cTitulo">Seu carrinho</h3>
+      <ul id="cLista" class="c-lista"></ul>
+      <p id="cVazio" class="vazio" hidden>Seu carrinho está vazio. Escolha um produto no catálogo.</p>
+      <div id="cRodape" class="c-rodape">
+        <p class="c-total"><span>Total</span><strong id="cTotal"></strong></p>
+        <p id="cAviso" class="nota"></p>
+        <label class="c-nome">Seu nome (opcional)<input id="cNomeCli" autocomplete="name" placeholder="Como posso te chamar?"></label>
+        <a id="cFinalizar" class="btn" target="_blank" rel="noopener">Finalizar pelo WhatsApp</a>
+        <button id="cLimpar" class="link" type="button">Limpar carrinho</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="produtos.js"></script>
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
